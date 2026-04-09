@@ -1,0 +1,278 @@
+/* === Reset & Base === */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === Screens === */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease-smooth);
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* === Welcome Screen === */
+#welcome-screen {
+  gap: 2rem;
+}
+
+.welcome-title {
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--on-surface);
+}
+
+.welcome-subtitle {
+  font-size: 1.25rem;
+  color: var(--on-surface-muted);
+  font-weight: 500;
+  max-width: 360px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* === Buttons === */
+.btn-primary {
+  background: radial-gradient(ellipse at top left, var(--primary), var(--primary-container));
+  color: var(--surface-container-lowest);
+  border: none;
+  padding: 1.1rem 3.5rem;
+  font-family: var(--font-family);
+  font-size: 1.3rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  box-shadow: var(--shadow-float);
+  transition: transform 0.4s var(--ease-bounce), box-shadow 0.3s var(--ease-smooth);
+  animation: pulse-bounce 2.5s var(--ease-bounce) infinite;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 16px 48px rgba(45, 51, 53, 0.1);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* Next button — bottom center */
+.game-bottom {
+  padding-bottom: 3rem;
+  min-height: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-next {
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+  border: none;
+  padding: 1rem 3rem;
+  font-family: var(--font-family);
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.85);
+  transition: transform 0.5s var(--ease-bounce), opacity 0.4s var(--ease-smooth);
+}
+
+.btn-next.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+  animation: drift-in 0.5s var(--ease-bounce) both;
+}
+
+.btn-next:hover {
+  transform: scale(1.06);
+}
+
+/* === Corner Labels === */
+.corner-label {
+  position: fixed;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+}
+
+.corner-top-left {
+  top: 2.5rem;
+  left: 3rem;
+  align-items: flex-start;
+}
+
+.corner-top-right {
+  top: 2.5rem;
+  right: 3rem;
+  align-items: flex-end;
+}
+
+.corner-small {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-muted);
+}
+
+.corner-large {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--on-surface);
+  line-height: 1;
+}
+
+/* === Game Area === */
+#game-screen {
+  justify-content: center;
+}
+
+.game-area {
+  width: 100%;
+  height: 70vh;
+  max-width: 900px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+#game-svg {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  flex-shrink: 0;
+}
+
+/* === Side Percentages === */
+.pct-side {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--on-surface);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-smooth);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.pct-side.visible {
+  animation: puff-in 0.45s var(--ease-bounce) forwards;
+}
+
+.pct-left {
+  right: calc(100% - 2rem);
+  text-align: right;
+}
+
+.pct-right {
+  left: calc(100% - 2rem);
+  text-align: left;
+}
+
+
+
+/* === SVG Element Styles === */
+.shape {
+  transition: opacity 0.3s var(--ease-smooth);
+}
+
+.cut-line {
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+/* Half groups — split animation */
+.half {
+  transition: transform 0.7s var(--ease-bounce), opacity 0.3s;
+}
+
+.half-left.split-away {
+  transform: translateX(-60px) rotate(-2deg);
+}
+
+.half-right.split-away {
+  transform: translateX(60px) rotate(2deg);
+}
+
+/* SVG shape entry */
+.drift-in {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: drift-in 0.6s var(--ease-bounce) both;
+}
+
+/* === Keyframes === */
+@keyframes pulse-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes drift-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes puff-in {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+@keyframes puff-in-center {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+

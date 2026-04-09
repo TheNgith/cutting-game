@@ -1,0 +1,50 @@
+:root {
+  /* Colors — Surface Hierarchy */
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f5f3f0;
+  --surface-container: #eceae7;
+  --surface-container-high: #e3e1de;
+  --surface-container-highest: #dad8d5;
+  --surface-variant-glass: rgba(236, 234, 231, 0.6);
+  --outline-variant: rgba(45, 51, 53, 0.15);
+
+  /* Colors — Brand */
+  --primary: #3b637d;
+  --primary-container: #b6dffd;
+  --secondary-container: #d6e3ed;
+  --on-secondary-container: #2d3335;
+  --tertiary: #3e6936;
+  --on-surface: #2d3335;
+  --on-surface-muted: rgba(45, 51, 53, 0.5);
+
+  /* Typography */
+  --font-family: 'Plus Jakarta Sans', sans-serif;
+  --letter-spacing-display: -0.02em;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 1.5rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-full: 9999px;
+
+  /* Shadows — Ambient Depth */
+  --shadow-float: 0 12px 40px rgba(45, 51, 53, 0.06);
+
+  /* Glass */
+  --backdrop-blur: blur(24px);
+
+  /* Animation */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Shape Palette */
+  --shape-sage: #b5c9b3;
+  --shape-rose: #d4a5a5;
+  --shape-lavender: #c3b1d4;
+  --shape-sand: #d4c5a9;
+  --shape-sky: #a5c4d4;
+  --shape-peach: #d4b5a5;
+  --shape-mint: #a5d4c3;
+  --shape-blush: #d4a5c3;
+}

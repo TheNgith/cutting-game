@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zen Geometry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Welcome Screen -->
+  <section id="welcome-screen" class="screen">
+    <h1 class="welcome-title">Zen Geometry</h1>
+    <p class="welcome-subtitle">Slice shapes into perfect halves. Find your balance.</p>
+    <button id="start-btn" class="btn-primary">Start</button>
+  </section>
+
+  <!-- Game Screen -->
+  <section id="game-screen" class="screen">
+    <div class="corner-label corner-top-left">
+      <span class="corner-small">Round</span>
+      <span id="round-value" class="corner-large">1</span>
+    </div>
+    <div class="corner-label corner-top-right">
+      <span class="corner-small">Time</span>
+      <span id="timer-value" class="corner-large">0.0s</span>
+    </div>
+
+    <div class="game-area">
+      <div id="pct-left" class="pct-side pct-left"></div>
+
+      <svg id="game-svg" viewBox="0 0 800 550" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <filter id="shadow-filter" x="-50%" y="-30%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="12" stdDeviation="20" flood-color="rgba(45, 51, 53, 0.06)" />
+          </filter>
+        </defs>
+      </svg>
+
+      <div id="pct-right" class="pct-side pct-right"></div>
+
+    </div>
+
+    <div class="game-bottom">
+      <button id="next-btn" class="btn-next">Next</button>
+    </div>
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
